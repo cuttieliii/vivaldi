@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interior Design Services</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* RESET GENERAL */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #FFF9F0; /* Milky Way */
+            font-family: 'Montserrat', sans-serif;
+            color: #081F5C; /* Galaxy */
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* TIPOGRAFÍAS Y CABECERAS EDITORIALES */
+        h2.main-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 300;
+            line-height: 1.05;
+            color: #081F5C; /* Galaxy */
+            margin-bottom: 2rem;
+        }
+
+        /* SECCIÓN HERO PRINCIPAL */
+        .hero-section {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #FFF9F0; /* Milky Way */
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.55) contrast(1.1);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .hero-tagline {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.5em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            color: #BAD6EB; /* Venus */
+            opacity: 0.9;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 5rem;
+            font-weight: 300;
+            line-height: 1.1;
+            letter-spacing: 0.02em;
+            margin-bottom: 2.5rem;
+            text-transform: uppercase;
+        }
+
+        .hero-btn {
+            background-color: transparent;
+            color: #FFF9F0;
+            border: 1px solid rgba(255, 249, 240, 0.4);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.65rem;
+            letter-spacing: 0.3em;
+            padding: 1.2rem 2.8rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.4s ease;
+        }
+
+        .hero-btn:hover {
+            background-color: #FFF9F0;
+            color: #081F5C;
+            border-color: #FFF9F0;
+            transform: translateY(-2px);
+        }
+
+        /* ESTRUCTURA DE CONTENEDORES GRID */
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: flex-start;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 8rem 2rem;
+            gap: 6rem;
+        }
+
+        .content-wrapper {
+            display: flex;
+            flex-direction: column;
+            padding-top: 2rem;
+        }
+
+        /* AJUSTE DE CONTENIDOS TEXTO */
+        .service-item {
+            margin-bottom: 2.2rem;
+            max-width: 480px;
+        }
+
+        .service-item h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            font-weight: 500;
+            margin-bottom: 0.8rem;
+            color: #334EAC; /* Planetary */
+        }
+
+        .service-item p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            line-height: 1.5;
+            color: #000000; /* Negro Puro */
+            text-align: left;
+        }
+
+        /* MANEJO EXACTO DE IMÁGENES LATERALES */
+        .image-wrapper {
+            display: flex;
+            width: 100%;
+        }
+
+        .left-img {
+            justify-content: flex-end;
+            padding-right: 2rem;
+        }
+
+        .right-img {
+            justify-content: flex-start;
+            padding-left: 2rem;
+            padding-top: 1rem;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            max-width: 380px;
+            height: 560px;
+            object-fit: cover;
+        }
+
+        /* BANNER INTERMEDIO HORIZONTAL COMPLETO */
+        .full-width-banner {
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+            height: 65vh;
+            overflow: hidden;
+            display: block;
+        }
+
+        .full-width-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* BOTONES EXACTOS */
+        .btn-dark {
+            background-color: #081F5C; /* Galaxy */
+            color: #FFF9F0; /* Milky Way */
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.6rem;
+            letter-spacing: 0.2em;
+            padding: 1.1rem 2.2rem;
+            cursor: pointer;
+            align-self: flex-start;
+            margin-top: 1.5rem;
+            text-transform: uppercase;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-dark:hover {
+            background-color: #334EAC; /* Planetary */
+        }
+
+        .btn-light {
+            background-color: #FFF9F0; /* Milky Way */
+            color: #081F5C; /* Galaxy */
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem; /* Aumentado para equilibrio */
+            letter-spacing: 0.25em; /* Aumentado sutilmente */
+            padding: 1.5rem 3rem; /* Aumentado sustancialmente */
+            cursor: pointer;
+            margin-top: 4rem; /* Aumentado */
+            width: 100%;
+            max-width: 400px; /* Aumentado */
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .btn-light:hover {
+            background-color: #BAD6EB; /* Venus */
+            transform: translateY(-2px);
+        }
+
+        /* SECCIÓN DEL PROCESO FINAL */
+        .process-section {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 6rem 0;
+        }
+
+        .process-bg-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .process-bg-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .process-card {
+            position: relative;
+            z-index: 2;
+            background-color: #081F5C; /* Galaxy */
+            color: #FFF9F0; /* Milky Way */
+            padding: 6rem 5rem; /* Aumentado padding vertical */
+            width: 90%;
+            max-width: 850px; /* Aumentado para acomodar discos más grandes */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0px 30px 60px rgba(8, 31, 92, 0.35);
+        }
+
+        .card-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 0.4em;
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #BAD6EB; /* Venus */
+        }
+
+        .card-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.2rem;
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            line-height: 1;
+            margin-bottom: 2rem;
+        }
+
+        .card-divider {
+            border: none;
+            border-top: 1px solid rgba(186, 214, 235, 0.25);
+            width: 100%;
+            margin-bottom: 4rem; /* Aumentado */
+        }
+
+        /* DISEÑO EN COLUMNA CON DISCOS MÁS GRANDES */
+        .process-steps {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem 4rem; /* Aumentado gap vertical */
+            width: 100%;
+        }
+
+        .step-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .step-item:hover {
+            transform: translateY(-8px); /* Movimiento hover aumentado */
+        }
+
+        .step-thumb {
+            width: 80px; /* Aumentado sustancialmente */
+            height: 80px; /* Aumentado sustancialmente */
+            object-fit: cover;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 249, 240, 0.2);
+            margin-bottom: 1.5rem; /* Aumentado */
+            transition: all 0.4s ease;
+        }
+
+        .step-item:hover .step-thumb {
+            border-color: #BAD6EB; /* Venus */
+            box-shadow: 0 0 18px rgba(186, 214, 235, 0.5); /* Sombra hover aumentada */
+        }
+
+        /* Estructura para el Nombre y Apellido con fuentes más grandes */
+        .step-name {
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem; /* Aumentado */
+            letter-spacing: 0.18em; /* Aumentado sutilmente */
+            font-weight: 500;
+            line-height: 1.2;
+            color: #FFF9F0;
+            text-align: center;
+            text-transform: uppercase;
+            transition: color 0.4s ease;
+        }
+
+        .step-surname {
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.68rem; /* Aumentado */
+            letter-spacing: 0.18em; /* Aumentado sutilmente */
+            font-weight: 400;
+            line-height: 1.2;
+            color: #BAD6EB;
+            margin-top: 0.25rem; /* Aumentado */
+            text-align: center;
+            text-transform: uppercase;
+            transition: color 0.4s ease;
+        }
+
+        .step-item:hover .step-name {
+            color: #BAD6EB; /* Venus */
+        }
+        
+        .step-item:hover .step-surname {
+            color: #FFF9F0;
+        }
+
+        /* DISEÑO RESPONSIVO */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3.2rem;
+            }
+
+            .grid-container {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+                padding: 5rem 1.5rem;
+            }
+            
+            .reverse-grid {
+                display: flex;
+                flex-direction: column-reverse;
+            }
+
+            .left-img, .right-img {
+                justify-content: center;
+                padding: 0;
+            }
+
+            .image-wrapper img {
+                max-width: 100%;
+                height: 450px;
+            }
+
+            h2.main-title {
+                font-size: 2.6rem;
+            }
+
+            .process-steps {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+            }
+
+            .process-card {
+                padding: 4rem 2rem;
+            }
+
+            .btn-light {
+                max-width: 100%;
+                font-size: 0.7rem;
+                padding: 1.2rem 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero-section">
+        <div class="hero-bg">
+            <img src="images/vaerik.jpeg" alt="Atmospheric Interior Design">
+        </div>
+        
+        <div class="hero-content">
+            <span class="hero-tagline">A Gift For You</span>
+            <h1 class="hero-title">Six Hearts,<br>One Shared Destiny</h1>
+            <button class="hero-btn">Discover Our Story</button>
+        </div>
+    </section>
+
+    <section class="services-section grid-container">
+        <div class="image-wrapper left-img">
+            <img src="images/vaerik.jpeg" alt="Living Room Service">
+        </div>
+        <div class="content-wrapper">
+            <h2 class="main-title">The Pillars<br>of Our Home</h2>
+            
+            <div class="service-item">
+                <p>Comprehensive design solutions that transform your entire living space. From concept to completion, we create cohesive, functional, and beautiful interiors that reflect your unique lifestyle. Our whole home approach ensures seamless flow between spaces while maintaining a consistent design language throughout your residence.</p>
+            </div>
+
+            <div class="service-item">
+                <p>Revitalize your existing living areas with our targeted styling service. Perfect for clients looking to update their space without a complete renovation. We'll reimagine your current layout, introduce new furnishings, accessories, and design elements to breathe new life into your home while respecting its existing character.</p>
+            </div>
+
+            <div class="service-item">
+                <p>Specialized expertise for the most functional areas of your home. We combine technical knowledge with aesthetic vision to create kitchens, bathrooms, and laundry spaces that balance beauty with practicality. From space planning and material selection to fixture coordination and custom cabinetry, we handle every detail.</p>
+            </div>
+
+            <div class="service-item">
+                <p>Transform your space through thoughtfully curated furnishings, textiles, and accessories. Our styling service layers texture, color, and personality to create a finished home that feels both polished and personally meaningful. Includes furniture sourcing, custom pieces, art selection, and decorative elements.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="full-width-banner">
+        <img src="images/vaerik.jpeg" alt="Dining Room Banner">
+    </section>
+
+    <section class="services-section grid-container reverse-grid">
+        <div class="content-wrapper">
+            <h2 class="main-title">Our Greatest<br>Pride</h2>
+            
+            <div class="service-item">
+                <p>Tailored design solutions for multi-unit properties, small complexes, and short-term rentals. We create cohesive design schemes that maximize appeal while prioritizing durability and timeless style. Perfect for property investors and developers seeking to enhance value through thoughtful design.</p>
+            </div>
+
+            <div class="service-item">
+                <p>Expert guidance on selecting the perfect palette for your home. We consider lighting conditions, architectural features, and your personal preferences to create a harmonious color scheme that enhances your space and creates the desired atmosphere for each room.</p>
+            </div>
+
+            <div class="service-item">
+                <p>Remote design solutions for clients outside our local service area. Through collaborative online tools, we provide comprehensive design plans, sourcing recommendations, and implementation guidance to help you transform your space regardless of location.</p>
+            </div>
+
+        </div>
+        <div class="image-wrapper right-img">
+            <img src="images/vaerik.jpeg" alt="Specialized Services">
+        </div>
+    </section>
+
+    <section class="process-section">
+        <div class="process-bg-image">
+            <img src="images/vaerik.jpeg" alt="Process Background">
+        </div>
+        
+        <div class="process-card">
+            <span class="card-subtitle">OUR NEW CHAPTER</span>
+            <h2 class="card-title">FROM THIS DAY FORWARD, WE ARE...</h2>
+            <hr class="card-divider">
+
+            <div class="process-steps">
+                <div class="step-item">
+                    <img src="images/vaerik.jpeg" alt="Vaerik" class="step-thumb">
+                    <span class="step-name">VAERIK</span>
+                    <span class="step-surname">VI'VALDI</span>
+                </div>
+                <div class="step-item">
+                    <img src="images/vaerik.jpeg" alt="Catrienne" class="step-thumb">
+                    <span class="step-name">CATRIENNE</span>
+                    <span class="step-surname">VI'VALDI</span>
+                </div>
+                <div class="step-item">
+                    <img src="images/vaerik.jpeg" alt="Dollesstte" class="step-thumb">
+                    <span class="step-name">DOLLESSTTE</span>
+                    <span class="step-surname">VI'VALDI</span>
+                </div>
+                <div class="step-item">
+                    <img src="images/vaerik.jpeg" alt="Deivyt" class="step-thumb">
+                    <span class="step-name">DEIVYT</span>
+                    <span class="step-surname">VI'VALDI</span>
+                </div>
+            </div>
+
+            <button class="btn-light">THE VI'VALDI FAMILY</button>
+        </div>
+    </section>
+
+</body>
+</html>

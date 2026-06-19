@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interior Design Services</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* RESET DE ESTILOS GENERALES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #eae7e2; /* El tono beige/crema exacto de fondo */
+            font-family: 'Montserrat', sans-serif;
+            color: #4a3e3d; /* Tono marrón oscuro para los textos */
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* TIPOGRAFÍAS EDITORIALES */
+        h2.main-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.2rem;
+            font-weight: 300;
+            line-height: 1.1;
+            color: #55433c;
+            margin-bottom: 2.5rem;
+        }
+
+        /* ESTRUCTURA GRID PARA LAS SECCIONES */
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-padding {
+            padding: 8rem 2rem;
+        }
+
+        /* DISEÑO DE CONTENIDOS Y PÁRRAFOS */
+        .content-wrapper {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .text-right {
+            padding-left: 2rem;
+        }
+
+        .text-left {
+            padding-right: 2rem;
+        }
+
+        .reverse-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .service-item {
+            margin-bottom: 2rem;
+            max-width: 520px;
+        }
+
+        .service-item h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            font-weight: 400;
+            margin-bottom: 0.6rem;
+            color: #55433c;
+        }
+
+        .service-item p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            line-height: 1.45;
+            font-style: italic;
+            color: #61524e;
+            text-align: justify;
+        }
+
+        /* IMÁGENES CONTENEDORES */
+        .image-wrapper img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            box-shadow: 0px 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .left-img img {
+            max-width: 440px;
+            height: 600px;
+            justify-self: end;
+        }
+
+        .right-img img {
+            max-width: 440px;
+            height: 600px;
+        }
+
+        /* BANNER DE ANCHO COMPLETO INTERMEDIO */
+        .full-width-banner {
+            width: 100vw;
+            height: 70vh;
+            overflow: hidden;
+        }
+
+        .full-width-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* BOTONES ESTILO EDITORIAL */
+        .btn-dark {
+            background-color: #523b34;
+            color: #eae7e2;
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            padding: 1.2rem 2.5rem;
+            cursor: pointer;
+            align-self: flex-start;
+            margin-top: 1rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-dark:hover {
+            background-color: #3d2c27;
+        }
+
+        .btn-light {
+            background-color: #ffffff;
+            color: #523b34;
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.65rem;
+            letter-spacing: 0.15em;
+            padding: 1rem 2rem;
+            cursor: pointer;
+            margin-top: 2rem;
+            width: 100%;
+            transition: opacity 0.3s ease;
+        }
+
+        .btn-light:hover {
+            opacity: 0.9;
+        }
+
+        /* SECCIÓN FINAL: TARJETA DEL PROCESO */
+        .process-section {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .process-bg-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .process-bg-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.85);
+        }
+
+        .process-card {
+            position: relative;
+            z-index: 2;
+            background-color: #523b34; /* Fondo marrón de la tarjeta */
+            color: #eae7e2;
+            padding: 4rem 3.5rem;
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0px 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .card-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.3em;
+            display: block;
+            margin-bottom: 0.2rem;
+            opacity: 0.8;
+        }
+
+        .card-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            line-height: 1;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-divider {
+            border: none;
+            border-top: 1px solid rgba(234, 231, 226, 0.2);
+            margin-bottom: 2.5rem;
+        }
+
+        /* PASOS DENTRO DE LA TARJETA */
+        .process-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+            text-align: left;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .step-thumb {
+            width: 45px;
+            height: 45px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 1px solid rgba(234, 231, 226, 0.3);
+        }
+
+        .step-item span {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 0.12em;
+            font-weight: 400;
+        }
+
+        /* RESPONSIVE PARA DISPOSITIVOS MÓVILES */
+        @media (max-width: 768px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+                padding: 4rem 1.5rem;
+            }
+            
+            .reverse-grid {
+                display: flex;
+                flex-direction: column-reverse;
+            }
+
+            .left-img img, .right-img img {
+                max-width: 100%;
+                height: 400px;
+            }
+
+            h2.main-title {
+                font-size: 2.4rem;
+            }
+
+            .process-card {
+                margin: 0 1rem;
+                padding: 3rem 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="services-section section-padding grid-container">
+        <div class="image-wrapper left-img">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80" alt="Living Room Service">
+        </div>
+        <div class="content-wrapper text-right">
+            <h2 class="main-title">Our Interior<br>Design Services</h2>
+            
+            <div class="service-item">
+                <h3>WHOLE HOME DESIGN</h3>
+                <p>Comprehensive design solutions that transform your entire living space. From concept to completion, we create cohesive, functional, and beautiful interiors that reflect your unique lifestyle. Our whole home approach ensures seamless flow between spaces while maintaining a consistent design language throughout your residence.</p>
+            </div>
+
+            <div class="service-item">
+                <h3>LIVING SPACE REFRESH</h3>
+                <p>Revitalize your existing living areas with our targeted styling service. Perfect for clients looking to update their space without a complete renovation. We'll reimagine your current layout, introduce new furnishings, accessories, and design elements to breathe new life into your home while respecting its existing character.</p>
+            </div>
+
+            <div class="service-item">
+                <h3>KITCHEN, BATH & LAUNDRY DESIGNS</h3>
+                <p>Specialized expertise for the most functional areas of your home. We combine technical knowledge with aesthetic vision to create kitchens, bathrooms, and laundry spaces that balance beauty with practicality. From space planning and material selection to fixture coordination and custom cabinetry, we handle every detail.</p>
+            </div>
+
+            <div class="service-item">
+                <h3>INTERIOR STYLING & FURNISHING</h3>
+                <p>Transform your space through thoughtfully curated furnishings, textiles, and accessories. Our styling service layers texture, color, and personality to create a finished home that feels both polished and personally meaningful. Includes furniture sourcing, custom pieces, art selection, and decorative elements.</p>
+            </div>
+
+            <button class="btn-dark">SCHEDULE A CALL</button>
+        </div>
+    </section>
+
+    <section class="full-width-banner">
+        <img src="https://images.unsplash.com/photo-1617806118233-18e1db207fa6?auto=format&fit=crop&w=1600&q=80" alt="Dining Room Banner">
+    </section>
+
+    <section class="services-section section-padding grid-container reverse-grid">
+        <div class="content-wrapper text-left">
+            <h2 class="main-title">Additional<br>Specialized Services</h2>
+            
+            <div class="service-item">
+                <h3>MULTI-RESIDENTIAL SPACES</h3>
+                <p>Tailored design solutions for multi-unit properties, small complexes, and short-term rentals. We create cohesive design schemes that maximize appeal while prioritizing durability and timeless style. Perfect for property investors and developers seeking to enhance value through thoughtful design.</p>
+            </div>
+
+            <div class="service-item">
+                <h3>COLOR CONSULTATION</h3>
+                <p>Expert guidance on selecting the perfect palette for your home. We consider lighting conditions, architectural features, and your personal preferences to create a harmonious color scheme that enhances your space and creates the desired atmosphere for each room.</p>
+            </div>
+
+            <div class="service-item">
+                <h3>E-DESIGN SERVICES</h3>
+                <p>Remote design solutions for clients outside our local service area. Through collaborative online tools, we provide comprehensive design plans, sourcing recommendations, and implementation guidance to help you transform your space regardless of location.</p>
+            </div>
+
+            <button class="btn-dark">SCHEDULE A CALL</button>
+        </div>
+        <div class="image-wrapper right-img">
+            <img src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=800&q=80" alt="Specialized Services">
+        </div>
+    </section>
+
+    <section class="process-section">
+        <div class="process-bg-image">
+            <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1600&q=80" alt="Process Background">
+        </div>
+        
+        <div class="process-card">
+            <span class="card-subtitle">OUR</span>
+            <h2 class="card-title">DESIGN PROCESS</h2>
+            <hr class="card-divider">
+
+            <div class="process-steps">
+                <div class="step-item">
+                    <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=100&q=80" alt="Step 1" class="step-thumb">
+                    <span>DISCOVERY & CONSULTATION</span>
+                </div>
+                <div class="step-item">
+                    <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=100&q=80" alt="Step 2" class="step-thumb">
+                    <span>CONCEPT DEVELOPMENT</span>
+                </div>
+                <div class="step-item">
+                    <img src="https://images.unsplash.com/photo-1507537297725-24a1c029d3ca?auto=format&fit=crop&w=100&q=80" alt="Step 3" class="step-thumb">
+                    <span>DESIGN DEVELOPMENT</span>
+                </div>
+                <div class="step-item">
+                    <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=100&q=80" alt="Step 4" class="step-thumb">
+                    <span>IMPLEMENTATION & INSTALLATION</span>
+                </div>
+            </div>
+
+            <button class="btn-light">BOOK A CONSULTATION</button>
+        </div>
+    </section>
+
+</body>
+</html>

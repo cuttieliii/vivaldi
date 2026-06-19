@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fotógrafo Portfolio - Réplica Exacta</title>
+    <link rel="stylesheet" href="https://use.typekit.net/ooo0ooo.css"> <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Metropolis:wght@100;200;300;400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- ESTILOS GLOBALES --- */
+        :root {
+            --primary-color: #1a1a1a;
+            --background-color: #f6f6f6;
+            --card-background: #ffffff;
+            --overlay-color: rgba(255, 255, 255, 0.8);
+            --serif-font: 'Cormorant Garamond', serif;
+            --sans-font: 'Metropolis', sans-serif;
+            --watermark-opacity: 0.01;
+            --line-opacity: 0.2;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--sans-font);
+            background-color: var(--background-color);
+            color: var(--primary-color);
+            font-size: 13px;
+            line-height: 1.6;
+            letter-spacing: 0.5px;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- MARCAS DE AGUA Y LÍNEAS DE FONDO --- */
+        .background-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .watermark {
+            position: absolute;
+            font-family: var(--serif-font);
+            font-size: 8rem;
+            color: rgba(0, 0, 0, var(--watermark-opacity));
+            letter-spacing: 15px;
+            text-transform: uppercase;
+        }
+
+        .watermark.left {
+            transform: rotate(-90deg) translateX(-50%);
+            left: -3rem;
+            top: 15%;
+        }
+
+        .watermark.right {
+            transform: rotate(90deg) translateX(50%);
+            right: -3rem;
+            top: 60%;
+        }
+
+        .curved-line {
+            position: absolute;
+            opacity: var(--line-opacity);
+            z-index: 1;
+        }
+
+        /* --- CONTENEDOR PRINCIPAL --- */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* --- TOP BAR --- */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            padding: 2.5rem 4rem;
+            border-bottom: 1px solid rgba(0,0,0,0.03);
+            text-transform: uppercase;
+            font-weight: 100;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            display: flex;
+            height: 80vh;
+        }
+
+        .hero-image-half {
+            flex: 1;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.3));
+        }
+
+        .hero-content {
+            position: absolute;
+            padding: 4rem;
+            color: #ffffff;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            z-index: 2;
+        }
+
+        .logo-text {
+            font-family: var(--serif-font);
+            font-size: 1.5rem;
+            letter-spacing: 4px;
+        }
+
+        .hero-navigation ul {
+            display: flex;
+            gap: 2.5rem;
+            text-transform: uppercase;
+            font-weight: 100;
+        }
+
+        .hero-main-title {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            font-family: var(--serif-font);
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            width: 600px;
+        }
+
+        .hero-subtitle {
+            font-size: 0.9rem;
+            font-weight: 100;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-title-large {
+            font-size: 3rem;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .hero-bottom-text {
+            font-size: 0.8rem;
+            font-weight: 100;
+        }
+
+        .hero-button {
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            align-self: flex-start;
+        }
+
+        .hero-button.right {
+            align-self: flex-end;
+        }
+
+        /* --- ABOUT ME SECTION --- */
+        .about {
+            padding: 8rem 4rem;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: var(--serif-font);
+            font-size: 3.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 5rem;
+        }
+
+        .about-introduction {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 6rem;
+        }
+
+        .about-text p {
+            max-width: 380px;
+            margin-bottom: 2rem;
+        }
+
+        .highlight-text {
+            border-bottom: 1px solid #1a1a1a;
+            padding-bottom: 3px;
+        }
+
+        .mosaic-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .mosaic-image {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            filter: grayscale(100%);
+        }
+
+        .about-statement {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 4rem;
+            align-items: end;
+        }
+
+        .statement-text {
+            font-family: var(--serif-font);
+            font-size: 2.2rem;
+            line-height: 1.4;
+            border-bottom: 1px solid #1a1a1a;
+            padding-bottom: 10px;
+            max-width: 600px;
+        }
+
+        .about-summary {
+            padding-top: 4rem;
+            max-width: 380px;
+        }
+
+        .about-summary p {
+            margin-bottom: 2rem;
+        }
+
+        .signature {
+            font-family: var(--serif-font);
+            font-size: 1.2rem;
+            font-style: italic;
+            border-top: 1px solid #1a1a1a;
+            padding-top: 1rem;
+            margin-top: 1rem;
+        }
+
+        /* --- PORTFOLIO SECTION --- */
+        .portfolio {
+            padding: 4rem 4rem 8rem 4rem;
+            position: relative;
+        }
+
+        .portfolio-intro {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5rem;
+        }
+
+        .portfolio-intro p {
+            max-width: 320px;
+        }
+
+        .portfolio-quote {
+            text-align: right;
+            max-width: 320px;
+        }
+
+        .inspiration-title {
+            font-family: var(--serif-font);
+            font-size: 1.8rem;
+            font-style: italic;
+            text-transform: none;
+            letter-spacing: 1px;
+            margin-bottom: 2.5rem;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .portfolio-card {
+            background-color: var(--card-background);
+            border: 1px solid #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 2rem;
+            position: relative;
+            min-height: 500px;
+        }
+
+        .card-image {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            filter: grayscale(100%);
+            margin-bottom: 2rem;
+        }
+
+        .card-details {
+            margin-bottom: 2rem;
+        }
+
+        .card-title {
+            font-family: var(--serif-font);
+            font-size: 1.5rem;
+            text-transform: lowercase;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+
+        .card-date {
+            font-size: 0.8rem;
+            color: #999;
+            text-transform: uppercase;
+        }
+
+        .card-button {
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            background: rgba(0, 0, 0, 0.02);
+            color: #1a1a1a;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            align-self: flex-start;
+        }
+
+        .card-overlay-type {
+            background-size: cover;
+            background-position: center;
+            filter: grayscale(100%);
+            padding: 2rem;
+            justify-content: flex-start;
+        }
+
+        .card-overlay-box {
+            background: #ffffff;
+            padding: 2rem 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        /* --- SLIDER CONTROLS --- */
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background-color: #ddd;
+            border-radius: 50%;
+        }
+
+        .dot.active {
+            width: 20px;
+            height: 20px;
+            border: 1px solid #1a1a1a;
+            background-color: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dot.active::after {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background-color: #1a1a1a;
+            border-radius: 50%;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="background-overlay">
+        <div class="watermark left">Purity Simplicity Style Beauty</div>
+        <div class="watermark right">Minimal Harmony Aesthetics</div>
+        <img class="curved-line" style="top: 20%; left: 0; width: 100%;" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTMwMCIgaGVpZ2h0PSIxMDAwIiB2aWV3Qm94PSIwIDAgMTMwMCAxMDAwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxwYXRoIGQ9Ik0wIDE1MEMyMDAgMjUwIDU0MCAxNTAgNTAwIDQ1MEM0NjAgNzUwIDEyMDAgNTUwIDEzMDAgNzUwIiBzdHJva2U9IiMxQzFDMUMiIHN0cm9rZS1vcGFjaXR5PSIwLjEyIi8+PC9zdmc+" alt="Curva 1">
+        <img class="curved-line" style="top: 60%; left: 0; width: 100%;" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTMwMCIgaGVpZ2h0PSIxMDAwIiB2aWV3Qm94PSIwIDAgMTMwMCAxMDAwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxwYXRoIGQ9Ik0wIDUwMEMzMDAgNjAwIDUwMCA0MDAgNTAwIDgwMEM1MDAgMTIwMCAxMjAwIDgwMCAxMzAwIDExMDAiIHN0cm9rZS1vcGFjaXR5PSIwLjEyIiBzdHJva2U9IiMxQzFDMUMiLz48L3N2Zz4=" alt="Curva 2">
+    </div>
+
+    <div class="container">
+        
+        <header class="top-bar">
+            <div>Main Page</div>
+            <div>/04</div>
+        </header>
+
+        <section class="hero">
+            <div class="hero-image-half" style="background-image: url('https://images.unsplash.com/photo-1511216335778-7cb8f49fa7a3?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80');">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <div class="logo-text">xl-foto</div>
+                    
+                    <div class="hero-main-title">
+                        <div class="hero-subtitle">portrait photographer<br>Liza Kahn</div>
+                        <h1 class="hero-title-large">Photo<br>about you</h1>
+                        <div class="hero-bottom-text">timeless photography</div>
+                    </div>
+
+                    <a href="#" class="hero-button">portfolio →</a>
+                </div>
+            </div>
+
+            <div class="hero-image-half" style="background-image: url('https://images.unsplash.com/photo-1542385151-efd9000785a0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80');">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <nav class="hero-navigation">
+                        <ul>
+                            <li><a href="#">about me</a></li>
+                            <li><a href="#">portfolio</a></li>
+                            <li><a href="#">pricing</a></li>
+                            <li><a href="#">contacts</a></li>
+                        </ul>
+                    </nav>
+                    <a href="#" class="hero-button right">get in touch →</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="about">
+            <h2 class="section-title">About me</h2>
+
+            <div class="about-introduction">
+                <div class="about-text">
+                    <p>Hello, this is a <span class="highlight-text">Liza Kahn's page</span>!</p>
+                    <p>As long as I can remember, photography has always been in my life.</p>
+                    <p>I tried a lot of different types of photography and understood that <span class="highlight-text" style="font-style: italic; color: #000;">portrait genre was my passion</span> because it is the most honest and frank one.</p>
+                </div>
+                
+                <div class="mosaic-grid">
+                    <img class="mosaic-image" src="https://images.unsplash.com/photo-1558231932-d8a4f89d53f5?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="Detalle 1">
+                    <img class="mosaic-image" src="https://images.unsplash.com/photo-1533157577002-0d35b60b8f2a?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="Detalle 2">
+                    <img class="mosaic-image" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="Detalle 3">
+                    <img class="mosaic-image" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="Detalle 4">
+                </div>
+            </div>
+
+            <div class="about-statement">
+                <div class="statement-text">My goal is to capture you, your character, your story, your special essence</div>
+                <div></div>
+            </div>
+
+            <div class="about-introduction" style="grid-template-columns: 1fr 1fr; margin-top: -6rem;">
+                <div class="mosaic-grid" style="grid-template-columns: 2fr 1fr; gap: 1.5rem;">
+                    <img class="mosaic-image" style="aspect-ratio: 0.8;" src="https://images.unsplash.com/photo-1510210214-5b4d7f57076e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Retrato Grande">
+                    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                        <img class="mosaic-image" src="https://images.unsplash.com/photo-1510129759714-386d7e008b8b?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="Detalle 5">
+                        <img class="mosaic-image" src="https://images.unsplash.com/photo-1541336032412-2048a678540d?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="Detalle 6">
+                    </div>
+                </div>
+                
+                <div class="about-summary">
+                    <p>My photographs are careful but elegant and sophisticated. I want to catch really stylish, natural and <span class="highlight-text">timeless photos</span> of you.</p>
+                    <p>Looking forward to working with you</p>
+                    <div class="signature">Yours,<br>Liza</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="portfolio">
+            <h2 class="section-title">Portfolio</h2>
+            
+            <div class="portfolio-intro">
+                <p>The best thing you can do to get ready for a shoot is not to get ready. Allow yourself just to <span class="highlight-text">be yourself</span> in front of the camera.</p>
+                <p class="portfolio-quote">If you allow me to consider you, I will show you your beauty and <span style="font-style: italic;">uniqueness</span>.</p>
+            </div>
+
+            <h3 class="inspiration-title">It's all about inspiration</h3>
+
+            <div class="portfolio-grid">
+                
+                <div class="portfolio-card">
+                    <div>
+                        <img class="card-image" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="On the way home">
+                        <div class="card-details">
+                            <h4 class="card-title">on the way<br>home</h4>
+                            <div class="card-date">02/10/2025</div>
+                        </div>
+                    </div>
+                    <button class="card-button">more photos →</button>
+                </div>
+
+                <div class="portfolio-card card-overlay-type" style="background-image: url('https://images.unsplash.com/photo-1510210214-5b4d7f57076e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80');">
+                    <div class="card-overlay-box">
+                        <h4 class="card-title">i am your<br>mirror</h4>
+                        <div class="card-date">28/10/2025</div>
+                    </div>
+                </div>
+
+                <div class="portfolio-card card-overlay-type" style="background-image: url('https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80');">
+                    <div class="card-overlay-box">
+                        <h4 class="card-title">meeting<br>with<br>myself</h4>
+                        <div class="card-date">14/11/2025</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="slider-controls">
+                <div class="dot"></div>
+                <div class="dot active"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>
